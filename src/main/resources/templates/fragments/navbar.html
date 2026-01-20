@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+</head>
+<body>
+
+<div class="sidebar" th:fragment="sidebar">
+<div th:if="${roleid==1}">
+<a th:href="@{/profile}">Profile</a>
+</div>
+<div th:if="${roleid==2}">
+<a th:href="@{/profile}">home</a>
+</div>
+<div th:if="${roleid==3}">
+<a th:href="@{/profile}">messages</a>
+</div>
+<div th:if="${roleid==4}">
+<a th:href="@{/register}">settings</a>
+</div>
+    <a th:href="@{/dashboard(username=${username}, roleid=${roleid})}">Dashboard</a>
+    <a th:href="@{/projects (username=${username}, roleid=${roleid})}"> Projects</a>
+     <a th:href="@{/messages(username=${username}, roleid=${roleid})}">Messages</a>
+     <a th:href="@{/settings(username=${username}, roleid=${roleid})}">Settings</a>
+        <a th:href="@{/register}">Profile</a>
+    
+</div>
+<nav th:fragment="navbar">
+	<div style="display: flex;gap:90px;"> 
+    	<form th:object="${logintime}" >
+    	<label>Login</label>
+	    	<input type="text" th:field="*{login}" readonly>
+    	</form>
+	    <form th:action="@{/logout}" method="post" style="display:inline;">
+	    	
+	        <input type="hidden" name="username" th:value="${username}" />
+	        <button type="submit">Logout</button>
+	    </form>
+	    </div>
+</nav>
+<!-- Main Content -->
+<div class="main-content">
+    <h1>Welcome to Dashboard</h1>
+    <p>This is where your dashboard content will go.</p>
+</div>
+
+</body>
+</html>

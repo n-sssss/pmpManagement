@@ -1,0 +1,40 @@
+	<!DOCTYPE html>
+	<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+	    <title>Dashboard</title>
+	    <link rel="stylesheet" th:href="@{/navsidebars.css}">
+	    <link rel="stylesheet" th:href="@{/Style.css}">
+	</head>
+	<body>
+	
+	<!-- Include Sidebar -->
+	<div th:replace="fragments/navbar :: sidebar"></div>
+	
+	<!-- Include Navbar -->
+	<div th:replace="fragments/navbar :: navbar"></div>
+	
+	<!-- Main Content -->
+	<div class="main" >
+	   <table border="1">
+	   <thead>
+	       <tr>
+	       	   <th>Date</th>
+	           <th>LogIn</th>
+	           <th>LogOut</th>
+	       </tr>
+	   </thead>
+	   <tbody>
+	     <tr th:each="log : ${log}">
+	    <td th:text="${log.date}"></td>
+	    <td th:text="${log.login}"></td>
+	    <td th:text="${log.logout !=null? log.logout:'still logged in'}"></td>
+	</tr>
+	
+	
+	   </tbody>
+	</table>
+	
+	</div>
+	
+	</body>
+	</html>

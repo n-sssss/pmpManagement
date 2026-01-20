@@ -1,0 +1,33 @@
+.mail {
+    background-color: rgba(255,255,255, 0.95);
+    padding: 20px;
+    border-radius: 10px;
+    position: absolute;
+    top: 30%;
+    left: 20%;
+    width: 400px;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.mail div {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.mail label {
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #333;
+}
+
+.mail input, .mail textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 0;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    font-size: 14px;
+}

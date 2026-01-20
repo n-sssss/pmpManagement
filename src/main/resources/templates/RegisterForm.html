@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+     <link rel="stylesheet" th:href="@{/Style.css}">
+    <link rel="stylesheet" th:href="@{/register.css}">
+</head>
+<body>
+<form class="register" th:action="@{/register}" method="post">
+    <h2>Register</h2>
+<div class="sty">
+    <label for="name">Name:</label><br>
+    <input type="text" id="name" name="name"  required><br><br>
+</div>
+<div class="sty">
+    <label for="phoneNo">Phone No:</label><br>
+    <input type="tel" id="phoneNo" name="phoneNo"  required><br><br>
+</div>
+<div class="sty">
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email"  required><br><br>
+</div>
+<div class="sty">
+    <label>Role:</label><br>
+    <input type="radio" id="employee" name="role" value="Employee" required>
+    <label for="employee">Employee</label><br>
+    <input type="radio" id="manager" name="role" value="Manager">
+    <label for="manager">Manager</label><br>
+    <input type="radio" id="teamlead" name="role" value="Teamlead">
+    <label for="teamlead">Team Lead</label><br><br>
+</div>
+<div class="sty">
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" name="password"  required><br><br>
+</div>
+    <button type="submit">Register</button>
+</form>
+
+</body>
+</html>
